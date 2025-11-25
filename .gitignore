@@ -182,3 +182,7 @@ tensorboard_log/
 # data
 images/
 images*
+
+data/
+*.jpg
+*.png
