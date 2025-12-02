@@ -26,7 +26,7 @@ algorithm:
   use_kl_loss: true
   kl_penalty: low_var_kl
   kl_coef: 1.0e-2
-  online_filtering: false  # dapo filter groups
+  online_filtering: false  # dapo filter groups，要跑dapo就把这个改成true
   filter_key: overall
   filter_low: 0.01
   filter_high: 0.99

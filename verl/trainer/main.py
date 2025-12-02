@@ -24,7 +24,11 @@ from ..workers.reward import AutoRewardManager
 from .config import PPOConfig
 from .data_loader import create_dataloader
 from .ray_trainer import RayPPOTrainer, ResourcePoolManager, Role
+import os
 
+# --- 强行插入补丁 ---
+os.environ["NCCL_P2P_DISABLE"] = "1"
+os.environ["NCCL_IB_DISABLE"] = "1"
 
 # please make sure main_task is not scheduled on head
 @ray.remote(num_cpus=1)

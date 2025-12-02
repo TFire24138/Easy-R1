@@ -64,6 +64,15 @@ from .rollout import vLLMRollout
 from .sharding_manager import FSDPVLLMShardingManager
 from .sharding_manager.fsdp_ulysses import FSDPUlyssesShardingManager
 
+# --- 【强制补丁 START】 ---
+import os
+# 强制关闭 P2P，解决 Error 217
+os.environ["NCCL_P2P_DISABLE"] = "1"
+# 强制关闭 IB，防止搜索网卡报错
+os.environ["NCCL_IB_DISABLE"] = "1"
+# 强制开启调试日志，确认是否生效
+os.environ["NCCL_DEBUG"] = "INFO"
+# --- 【强制补丁 END】 ---
 
 class FSDPWorker(Worker):
     def __init__(
